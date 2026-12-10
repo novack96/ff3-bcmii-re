@@ -1,0 +1,30 @@
+# Unpacked VBF blocks & intermediate Ghidra staging
+extracted/
+
+# Ghidra project databases
+ghidra_proj/
+*.gpr
+*.rep/
+
+# Generated disassembly, decompilation, and extracted metadata
+disasm/
+
+# Build outputs (reassembled .bin, .s19, .hex, patched .VBF)
+build/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
