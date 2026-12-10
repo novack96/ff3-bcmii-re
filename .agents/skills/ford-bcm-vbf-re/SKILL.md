@@ -93,10 +93,12 @@ python3 tools/asm_rebuild.py \
 ```
 
 ### Critical Rebuild & Packing Gotchas
-1. **Never reorder VBF blocks**: Block #47 (`0x00FF8000`, 32 bytes) is intentionally last as the ECU flash-commit marker.
-2. **Preserve raw `header.txt` bytes**: Volvo `VBF CONVERT ver. 3.7.0` headers mix `\r\n` and `\n` line endings; only patch `file_checksum = 0xXXXXXXXX;` (and `// Blocks:`/`// Bytes:` if counts change).
-3. **Ghidra export gaps**: `.db "..."` strings >8 bytes are truncated in the hex column (decode C string + `\0`), and `uniqueBytes <= 2` omits `PPAGE 0xD0..0xD3` (`0x3F` fill) and `14C095` block #02 (`0x00FCBFF8`, `0xCBBA`).
-4. **ECU integrity trailers & flash set**:
+1. Label each deduction/ conclusions as CONFIRMED, INFERRED, or UNKNOWN with the exact instructions/addresses backing it.
+2. Do not guess unverified struct offsets, magic numbers or algorithm names without concrete evidence; state what extra disassembly or memory data would confirm them.
+3. **Never reorder VBF blocks**: Block #47 (`0x00FF8000`, 32 bytes) is intentionally last as the ECU flash-commit marker.
+4. **Preserve raw `header.txt` bytes**: Volvo `VBF CONVERT ver. 3.7.0` headers mix `\r\n` and `\n` line endings; only patch `file_checksum = 0xXXXXXXXX;` (and `// Blocks:`/`// Bytes:` if counts change).
+5. **Ghidra export gaps**: `.db "..."` strings >8 bytes are truncated in the hex column (decode C string + `\0`), and `uniqueBytes <= 2` omits `PPAGE 0xD0..0xD3` (`0x3F` fill) and `14C095` block #02 (`0x00FCBFF8`, `0xCBBA`).
+6. **ECU integrity trailers & flash set**:
    - Required BCMii flash set (in session order): `BV6N-14C097-AC.vbf` (`SBL`, loads first) + `BV6N-14C094-AS.VBF` (`EXE`) + `BV6N-14C095-AS.VBF` (`DATA`) + optional `BV6N-14C403-BA.vbf` (`SIGCFG` for full reflash). Do not flash `BV6N-14C097-AB.vbf` (older SBL) or `BV61-14C204-*` (PCM).
    - `BV6N-14C097-AC` delegates UDS `0x31`/`0x34`/`0x36`/`0x37` to the masked Primary Bootloader ROM (`0xEC00..0xFFFF`) via vtable `0xFEC8` (`LDY 0x113F`), so SBL analysis alone cannot confirm how `0x00FFABF0..0x00FFABFB` (12 B) or `0x00FCBFF8..0x00FCBFF9` (`0xCBBA`) are checked. Dump `0x7FEC00..0x7FFFFF` via BDM or test on a spare bench BCMii before flashing modified payloads to a live vehicle.
 5. **ISA & compiler quirks when patching/reassembling**:

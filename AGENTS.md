@@ -40,6 +40,7 @@ Always inspect VBF ASCII headers (`sw_part_number`, `sw_part_type`, `ecu_address
 - Coalesce adjacent VBF blocks on the same page before loading into Ghidra (e.g., `0x00FF8000` + `0x00FF8020` split a 5-byte trampoline at `0xC01E`).
 - Use `tools/vbf_unpack.py` to verify/unpack VBFs and generate `extracted/ghidra_blocks.tsv`.
 - Use `tools/ghidra_scripts/BcmVbfAnalyzeAndExport.java` with `/usr/bin/ghidra-analyzeHeadless` to rebuild `ghidra_proj/` and regenerate `disasm/`.
+- Use `tools/annotate_asm.py` to idempotently add per-function feature description banners (`Symbol`/`Feature`/`Anchors` from `disasm/function_map.json`), concise inline instruction comments (HCS12X + XGATE, with resolved callees, MC9S12XEP768 MMIO registers, `0xED06..0xEDE3` CCC bytes, `AppCmd 0x1107..0x114F` outputs, and global dataflow bus signals), and per-function side-effect summaries (registers modified, stack changes, external calls) to `disasm/*.asm` and `disasm/pages/*.asm` while preserving bit-exact `tools/asm_rebuild.py` compatibility. Use `tools/ghidra_scripts/ApplyFeatureAnnotations.java` to apply the matching multi-line function plate comments (`3,301` functions) and codepart EOL comments (`1,866` sites across `732` `body_app` functions) directly to `ghidra_proj/BCMii_BV6N_14C094_AS`.
 - Use `tools/hcs12x_asm.py`, `tools/asm_rebuild.py`, and `tools/vbf_pack.py` to reassemble `disasm/` (with optional `--patch` overlays or inline `--`/`??` edits) back into `.bin` / `.s19` / `.hex` and pack verified VBF v2.3 files:
   - Never sort VBF blocks by address when packing: block #47 (`0x00FF8000`, 32 bytes) is intentionally last as the ECU flash-commit marker.
   - Preserve `header.txt` raw bytes (mixed `\r\n` and `\n` line endings) when patching `file_checksum`.
@@ -61,3 +62,4 @@ Always inspect VBF ASCII headers (`sw_part_number`, `sw_part_type`, `ecu_address
 
 - **Document Gained Knowledge First**: Whenever a session uncovers new firmware behavior, memory-map details, compiler/ISA quirks, or tooling workflows, persist them in `docs/` and keep `AGENTS.md` and `.agents/skills/ford-bcm-vbf-re/SKILL.md` indexed.
 - **Delegate Simpler Tasks to Cheaper Models**: Offload bounded, lower-complexity subtasks (read-only codebase/disassembly surveys, focused script implementation, and verification runs) to cheaper subagent models (`flash_lite` or `flash`) whenever possible, reserving the primary model for architecture, complex analysis, and final verification.
+

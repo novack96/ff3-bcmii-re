@@ -2,7 +2,6 @@
 
 Reverse-engineering tooling, documentation, C99 reconstruction, and code-cave patching workflow for the **Ford Focus MK3 (MY2012) Body Control Module (BCMii / CEM, `0x726`)**, hardware `DS-BV6N-14A073-BE`, running on a Freescale/NXP **MC9S12XEP768** (**16-bit HCS12X** + **XGATE** coprocessor).
 
-> **Note on OEM Firmware:** Proprietary Ford `.VBF` firmware files, unpacked blocks, Ghidra project databases, generated disassembly, and build outputs are intentionally excluded via `.gitignore`. Place your own VBF files in `vbf/` to reproduce the analysis and build pipeline.
 
 ## Repository Layout
 
