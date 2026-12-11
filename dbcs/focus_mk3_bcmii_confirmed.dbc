@@ -1,0 +1,119 @@
+VERSION ""
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: BCMii IPC PCM Tester
+
+BO_ 64 BCM_PATS_Auth_040: 8 BCMii
+ SG_ PATS_Auth_Status : 18|3@0+ (1,0) [0|7] "" PCM
+
+BO_ 128 BCM_Power_VehMode_Doors_080: 8 BCMii
+ SG_ Vehicle_Mode : 13|4@0+ (1,0) [0|15] "" IPC
+ SG_ Power_Mode : 20|5@0+ (1,0) [0|31] "" IPC
+ SG_ Door_Ajar_Bits : 29|6@0+ (1,0) [0|63] "" IPC
+ SG_ Engine_Run_State : 44|5@0+ (1,0) [0|31] "" IPC
+
+BO_ 272 BCM_Vehicle_Speed_110: 8 BCMii
+ SG_ Vehicle_Motion_Flag : 9|2@0+ (1,0) [0|3] "" IPC
+ SG_ Vehicle_Speed_Filt : 55|16@0+ (0.01,0) [0|655.35] "km/h" IPC
+
+BO_ 424 BCM_AC_EvapTemp_1A8: 8 BCMii
+ SG_ AC_Evap_Temp : 49|10@0+ (0.125,-50) [-50|77.875] "degC" PCM
+ SG_ AC_Evap_Temp_Qual : 54|2@0+ (1,0) [0|3] "" PCM
+
+BO_ 480 BCM_Int_Dimming_1E0: 8 BCMii
+ SG_ Int_Illum_Dimming_Level : 21|4@0+ (1,0) [0|15] "" IPC
+
+BO_ 656 BCM_ExtLight_ALS_290: 8 BCMii
+ SG_ Ext_Light_Telltale : 19|4@0+ (1,0) [0|15] "" IPC
+ SG_ ALS_Twilight_Level : 31|8@0+ (1,0) [0|255] "" IPC
+
+BO_ 1024 BCM_CCC_Broadcast_400: 8 BCMii
+ SG_ CCC_Mux_Block_Index : 7|8@0+ (1,0) [0|255] "" IPC
+ SG_ CCC_Payload_Bytes : 15|56@0+ (1,0) [0|72057594037927935] "" IPC
+
+BO_ 1034 BCM_GGCC_Config_40A: 8 BCMii
+ SG_ VehicleGGCCData : 7|64@0+ (1,0) [0|18446744073709551615] "" IPC
+
+BO_ 1830 UDS_BCMii_Req_726: 8 Tester
+ SG_ UDS_Request_Data : 7|64@0+ (1,0) [0|18446744073709551615] "" BCMii
+
+BO_ 1838 UDS_BCMii_Resp_72E: 8 BCMii
+ SG_ UDS_Response_Data : 7|64@0+ (1,0) [0|18446744073709551615] "" Tester
+
+BO_ 1996 UDS_SODL_Resp_7CC: 8 BCMii
+ SG_ SODL_Diag_Data : 7|64@0+ (1,0) [0|18446744073709551615] "" Tester
+
+BO_ 1998 UDS_SODR_Resp_7CE: 8 BCMii
+ SG_ SODR_Diag_Data : 7|64@0+ (1,0) [0|18446744073709551615] "" Tester
+
+BO_ 2015 UDS_OBD_Func_Req_7DF: 8 Tester
+ SG_ OBD_Functional_Req : 7|64@0+ (1,0) [0|18446744073709551615] "" BCMii
+
+CM_ BO_ 64 "CONFIRMED: Task 2 ASIL safety-gated PATS immobilizer CAN TX frame (SIGCFG @0x7CAEBA, fbuf=0x28B9).";
+CM_ SG_ 64 PATS_Auth_Status "CONFIRMED: Task 2 safety-gated PATS status (RAM 0x13B6, SIGCFG 0x7C:2832, D8:82E0/8326).";
+CM_ BO_ 128 "CONFIRMED: Focus MK3 C1CMA central Power Mode, Vehicle Mode, Door Ajar, and Engine Run frame (SIGCFG @0x7CAF0E, fbuf=0x2855).";
+CM_ SG_ 128 Vehicle_Mode "CONFIRMED: Global Vehicle Mode written solely by veh_mode_sm (STAB 0x130f @ E7:801D); packed via 0x7C:2616 @ E9:8481.";
+CM_ SG_ 128 Power_Mode "CONFIRMED: Global Power Mode (0=Off .. 9=Crank) written solely by pwr_mode (STAB 0x1310 @ E6:851D); packed via 0x7C:2A96 @ E9:8847.";
+CM_ SG_ 128 Door_Ajar_Bits "CONFIRMED: 6-bit packed door/hood/trunk ajar switch status from M29 door_ajar_tick (STAB 0x1322 @ DB:B16A); packed via 0x7C:26E2 @ E9:8520.";
+CM_ SG_ 128 Engine_Run_State "CONFIRMED: Global Engine Run State written by pwr_mode (STAB 0x1312 @ E6:86C4); packed via 0x7C:2B0E @ E9:8865.";
+CM_ BO_ 272 "CONFIRMED: Filtered Vehicle Speed and Motion Flag (SIGCFG @0x7CAF46, fbuf=0x28DD). Bit-exact match with opendbc volvo_v40_2017_pt.dbc BO_ 272 SpeedSignal0.";
+CM_ SG_ 272 Vehicle_Motion_Flag "CONFIRMED: Vehicle motion flag from M74 veh_spd_filter_run (STAB 0x132c @ DF:B893); packed via 0x7C:2DC6 @ E9:89A1.";
+CM_ SG_ 272 Vehicle_Speed_Filt "CONFIRMED: Filtered vehicle speed from M74 veh_spd_filter_run (STD 0x132a @ DF:B887); packed via 0x7C:2DBA @ E9:8992. Matches volvo_v40_2017_pt.dbc VehicleSpeedSignal (55|16@0+, 0.01).";
+CM_ BO_ 424 "CONFIRMED: Conditioned Manual A/C Evaporator Temperature sensor frame (SIGCFG @0x7CAF7E, fbuf=0x288B).";
+CM_ SG_ 424 AC_Evap_Temp "CONFIRMED: 10-bit A/C evaporator temperature (T+50)/0.125 from M25 ac_evap_temp_publish (0x1343); packed via 0x7C:2706 @ E9:854D.";
+CM_ SG_ 424 AC_Evap_Temp_Qual "CONFIRMED: 2-bit A/C evaporator temp validity/qualifier from M25 ac_evap_temp_publish (0x1345); packed via 0x7C:2712 @ E9:855C.";
+CM_ BO_ 480 "CONFIRMED: Interior illumination dimming frame (SIGCFG @0x7CAFD2, fbuf=0x28C2).";
+CM_ SG_ 480 Int_Illum_Dimming_Level "CONFIRMED: 4-bit interior dimming level from M53 int_dim_step (0x1335); packed via 0x7C:2B62 @ E9:888B.";
+CM_ BO_ 656 "CONFIRMED: Exterior lighting cluster telltale and Ambient Light Sensor (ALS) twilight frame (SIGCFG @0x7CB0B2, fbuf=0x2844).";
+CM_ SG_ 656 Ext_Light_Telltale "CONFIRMED: 4-bit exterior lighting/fog telltale code from M02 ext_light_ind_tick (0x136E); packed via 0x7C:260A @ E9:8472.";
+CM_ SG_ 656 ALS_Twilight_Level "CONFIRMED: 8-bit Ambient Light Sensor twilight classification level from M51 als_twilight_classify_level (STAB 0x13af @ DF:9802); packed via 0x7C:25E6 @ E9:843E.";
+CM_ BO_ 1024 "CONFIRMED: Focus MK3 C1CMA multiplexed Central Car Configuration (CCC) cyclic broadcast (SIGCFG @0x7CB1CA, fbuf=0x2948, 0x7C:2D96 @ page_F5 FUN_7d6c32).";
+CM_ SG_ 1024 CCC_Mux_Block_Index "CONFIRMED: Byte 0 multiplex block index for C1CMA CCC broadcast (0x7C:2D96, span=8).";
+CM_ SG_ 1024 CCC_Payload_Bytes "CONFIRMED: Bytes 1..7 multiplexed CCC parameter block payload (0x7C:2D96, span=8).";
+CM_ BO_ 1034 "CONFIRMED: Global Generic Car Configuration (GGCC) frame (SIGCFG @0x7CB202, fbuf=0x2951, 0x7C:2DA2 @ page_EC FUN_7b253c). Matches ford_cgea1_2_bodycan_2011.dbc BO_ 1034.";
+CM_ SG_ 1034 VehicleGGCCData "CONFIRMED: 64-bit GGCC configuration data (SIGCFG 0x7C:2DA2, span=8).";
+CM_ BO_ 1830 "CONFIRMED: BCMii physical UDS/ISO-TP diagnostic request (SIGCFG MSCAN RX table @0x7CD572).";
+CM_ SG_ 1830 UDS_Request_Data "CONFIRMED: 8-byte ISO-TP UDS request frame to BCMii (0x726).";
+CM_ BO_ 1838 "CONFIRMED: BCMii physical UDS/ISO-TP diagnostic response (SIGCFG @0x7CAC36, fbuf=0x291B).";
+CM_ SG_ 1838 UDS_Response_Data "CONFIRMED: 8-byte ISO-TP UDS response frame from BCMii (0x72E).";
+CM_ BO_ 1996 "CONFIRMED: SODL (BLIS Left) diagnostic gateway frame (SIGCFG @0x7CB2C6, fbuf=0x2924, 0x7C:2BDA @ page_E8 FUN_7a3685).";
+CM_ SG_ 1996 SODL_Diag_Data "CONFIRMED: 8-byte SODL diagnostic frame routed by BCMii (SIGCFG 0x7C:2BDA).";
+CM_ BO_ 1998 "CONFIRMED: SODR (BLIS Right) diagnostic gateway frame (SIGCFG @0x7CB2E2, fbuf=0x292D, 0x7C:2BE6 @ page_E8 FUN_7a3685).";
+CM_ SG_ 1998 SODR_Diag_Data "CONFIRMED: 8-byte SODR diagnostic frame routed by BCMii (SIGCFG 0x7C:2BE6).";
+CM_ BO_ 2015 "CONFIRMED: Functional OBD-II / UDS broadcast request (SIGCFG MSCAN RX table @0x7CD576).";
+CM_ SG_ 2015 OBD_Functional_Req "CONFIRMED: 8-byte functional OBD-II diagnostic broadcast (0x7DF).";
+
+VAL_ 128 Vehicle_Mode 0 "Normal" 3 "Transport" 5 "Crash" ;
+VAL_ 128 Power_Mode 0 "Off" 9 "Crank" ;
