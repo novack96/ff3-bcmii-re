@@ -57,6 +57,14 @@ Non-immediate memory accesses observed in [BV6N-14C094-AS_full.asm](../disasm/BV
 - **Verified Runtime Access Pattern**: Application code reads `BV6N-14C095-AS` using 23-bit global addressing (`GPAGE = 0x7F`):
   - `0x7AFE97` (`EB:BE97`): `MOVB #0x7F, 0x10; GLDAB 0x3217` -> reads `0x7F3217` (`0x00FCB217`).
   - `0x7B0D61` (`EC:8D61`): `MOVB #0x7F, 0x10; GLDAB 0x3FCF, IX` -> reads `0x7F3FCF + IX` (`0x00FCBFCF + IX`).
+- **Verified M42 Turn Signal & Comfort-Blink Calibrations (`CONFIRMED`, see [body_app_features.md](body_app_features.md))**:
+  - `0x7F:0x3019` (`0x00FCB019`, stock `0x7E`, bit 5 = `0x20`): Comfort (lane-change) turn signal enable flag (`DD:90AE`, `DD:91F1`).
+  - `0x7F:0x3190` / `0x3191` (`0x00FCB190` / `91`, stock `0x23` / `0x2D`, `×10`): Normal flash `350 ms` ON / `450 ms` OFF (`800 ms` cycle, `DD:A54A`/`A540` & `DD:94CF`/`94D9`).
+  - `0x7F:0x3192` / `0x3193` (`0x00FCB192` / `93`, stock `0x14` / `0x0F`, `×10`): Bulb-outage fast flash `200 ms` ON / `150 ms` OFF (`350 ms` cycle, `DD:9468`/`9472`).
+  - `0x7F:0x319B` (`0x00FCB19B`, stock `0x07`, `×100`): Maximum stalk tap hold duration `700 ms` (`DD:A515`).
+  - `0x7F:0x319C` (`0x00FCB19C`, stock `0x05`, `×20`): Minimum stalk tap debounce `100 ms` (`DD:A50B`).
+  - `0x7F:0x319D` (`0x00FCB19D`, stock `0x0A`, `×100`): Post-opposite-cancel cooldown `1000 ms` (`DD:A51F`).
+  - `0x7F:0x319E` (`0x00FCB19E`, stock `0x03`): Comfort turn signal blink count (`3` blinks, `DD:917D..9186` -> `0x656B = count * (T_on + T_off)`; see [patches/comfort_turn_signal_count_14c095.asm](../patches/comfort_turn_signal_count_14c095.asm) and [patches/comfort_turn_signal_count_14c094.asm](../patches/comfort_turn_signal_count_14c094.asm)).
 
 ### 3.2 `PPAGE 0xF4` Far Pointer & Calibration Tables (`0x00F48000` / `0x7D0000`)
 - `0x7D0000`–`0x7D1255` (`PPAGE 0xF4`, `GPAGE = 0x7D`) stores 24-bit paged function pointers (`<PPAGE> <HI> <LO>`, e.g., `E9:B7FF`, `E9:BD95`, `E9:BE99`, `E8:82BE`) and metadata records accessed via `GPAGE = 0x7D` (seen in `FUN_7ae2b1` at `EB:A2C3`: `MOVB #0x7D, 0x10; GLDX 0x124C`).

@@ -113,6 +113,7 @@ python3 tools/asm_rebuild.py \
    - Build patched images to a separate `--out-dir` and `--pack-vbf` path (keep stock `build/BV6N-14C094-AS.VBF` untouched).
    - Diff `build/<patched>/blocks/` against `extracted/BV6N-14C094-AS/blocks/` to verify only the intended hook block and code-cave block changed, and hand-verify emitted opcodes and relative branch offsets.
 4. **REA MCP Boundary**: REA's `open_binary` does not support HCS12X paged flash or VBF patching (and its Ghidra provider fails if the MCP server starts under JDK 8). Use `disasm/`, `JAVA_HOME=/usr/lib/jvm/java-27-openjdk /usr/bin/ghidra-analyzeHeadless`, and `tools/asm_rebuild.py --patch` directly.
+5. **Assembler Directive Literal Quirk (`tools/hcs12x_asm.py`)**: `assemble_directive()` does **not** expand `.equ`/`=` symbols inside `.byte`/`.word` directives; use numeric literals for data patches (e.g., `patches/comfort_turn_signal_count_14c095.asm`), whereas instruction operands expand symbols normally (e.g., `patches/comfort_turn_signal_count_14c094.asm`).
 
 ## Step 6: Subsystem Knowledge & Reference Docs
 - `docs/bcm_memory_map.md`: Flash memory layout, VBF block mapping, and top functions.
