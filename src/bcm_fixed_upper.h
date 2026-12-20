@@ -194,6 +194,7 @@ typedef struct {
     uint32_t mant;  /* 24-bit unsigned significand (bit 23 = implicit 1)  */
 } cw_unpacked_f32_t;
 
+#pragma pack(push, 1)
 /** 24-bit HCS12X far data pointer (GPAGE:offset16) */
 typedef struct {
     uint8_t  page;
@@ -205,6 +206,7 @@ typedef struct {
     uint16_t addr16;
     uint8_t  ppage;
 } cw_far_fn_t;
+#pragma pack(pop)
 
 /* C runtime errno slot in RAM (0x45EB -> global 0x0FC5EB) */
 extern volatile uint16_t cw_errno_45EB;
@@ -352,5 +354,7 @@ void     xg_can_abort_lowest_prio_tx_buf(const uint8_t *tx_slot_prio,
 void     xg_can_tx_schedule(const xg_can_ctrl_desc_t *desc);                   /* 0x784480 */
 void     xg_can_tx_isr(const xg_can_ctrl_desc_t *desc);                        /* 0x7845EE */
 uint16_t xg_can_rx_isr(const xg_can_ctrl_desc_t *desc);                        /* 0x784638 */
+
+#include "bcm_structs.h"
 
 #endif /* BCM_FIXED_UPPER_H */
